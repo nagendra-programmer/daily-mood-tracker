@@ -1,0 +1,405 @@
+* {
+  box-sizing: border-box;
+}
+
+.tracker-page {
+  min-height: 100vh;
+  padding: 0 24px 48px;
+  color: #fff;
+  background: #1c1a28
+    url('https://assets.ccbp.in/frontend/react-js/nxt-slides/monthly-emojis-bg.png')
+    center top / cover fixed;
+  font-family: Roboto, Arial, sans-serif;
+}
+
+.tracker-header {
+  height: 82px;
+  max-width: 1120px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.brand-link {
+  font-size: 23px;
+  font-weight: 700;
+  color: #fff;
+  text-decoration: none;
+}
+
+.main-nav {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+}
+
+.main-nav a,
+.logout-button {
+  color: #cbd5e1;
+  text-decoration: none;
+  font-size: 15px;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.main-nav .active-nav,
+.main-nav a:hover,
+.logout-button:hover {
+  color: #ffbe38;
+}
+
+.tracker-content {
+  max-width: 1000px;
+  margin: 35px auto 0;
+}
+
+.month-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24px;
+  text-align: center;
+}
+
+.month-heading button {
+  width: 42px;
+  height: 42px;
+  border: 1px solid #4e5d72;
+  border-radius: 50%;
+  color: #ffbe38;
+  background: #343243;
+  font-size: 30px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.eyebrow {
+  margin: 0 0 7px;
+  color: #ffbe38;
+  font-size: 11px;
+  letter-spacing: 1.5px;
+  font-weight: 700;
+}
+
+.month-heading h2 {
+  margin: 0;
+  font-size: 30px;
+}
+
+.mood-picker,
+.calendar-card,
+.filters-card {
+  background: #343243;
+  border: 1px solid rgba(203, 213, 225, 0.12);
+  border-radius: 12px;
+  padding: 24px;
+  margin-bottom: 22px;
+}
+
+.mood-picker {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+}
+
+.mood-picker h3,
+.calendar-topline h3,
+.filter-group h3 {
+  margin: 0 0 7px;
+  font-size: 17px;
+}
+
+.mood-picker p {
+  margin: 0;
+  color: #cbd5e1;
+  font-size: 13px;
+}
+
+.mood-options {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.mood-option {
+  min-width: 74px;
+  padding: 10px 7px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+  color: #cbd5e1;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  cursor: pointer;
+}
+
+.mood-option img {
+  width: 34px;
+  height: 34px;
+  object-fit: contain;
+}
+
+.mood-option span {
+  font-size: 11px;
+}
+
+.mood-option.selected-mood {
+  background: rgba(255, 190, 56, 0.12);
+  border-color: #ffbe38;
+  color: #ffbe38;
+}
+
+.calendar-topline {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+.calendar-topline span {
+  font-size: 12px;
+  color: #cbd5e1;
+}
+
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 9px;
+}
+
+.weekday-cell {
+  text-align: center;
+  color: #ffbe38;
+  font-size: 13px;
+  font-weight: 700;
+  padding: 9px 0;
+}
+
+.empty-date-cell {
+  min-height: 65px;
+}
+
+.date-cell {
+  min-height: 65px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #4e5d72;
+  border-radius: 8px;
+  background: #42404d;
+  color: #fff;
+  cursor: pointer;
+  transition:
+    border-color 0.15s,
+    background 0.15s;
+}
+
+.date-cell:hover {
+  border-color: #ffbe38;
+  background: #4a4758;
+}
+
+.date-number {
+  font-size: 14px;
+}
+
+.date-cell img {
+  width: 36px;
+  height: 36px;
+  object-fit: contain;
+}
+
+.filtered-date {
+  opacity: 0.45;
+}
+
+.filters-card {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px;
+}
+
+.filter-group h3 {
+  margin-bottom: 14px;
+}
+
+.filter-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 16px;
+}
+
+.filter-option {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: #cbd5e1;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.filter-option input {
+  accent-color: #ffbe38;
+  width: 14px;
+  height: 14px;
+}
+
+@media (max-width: 700px) {
+  .tracker-page {
+    padding: 0 14px 30px;
+  }
+
+  .tracker-header {
+    height: auto;
+    min-height: 72px;
+    align-items: flex-start;
+    flex-direction: column;
+    justify-content: center;
+    gap: 13px;
+    padding: 14px 0;
+  }
+
+  .brand-link {
+    font-size: 20px;
+  }
+
+  .main-nav {
+    gap: 22px;
+  }
+
+  .tracker-content {
+    margin-top: 24px;
+  }
+
+  .mood-picker {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .mood-options {
+    width: 100%;
+    justify-content: space-between;
+    gap: 4px;
+  }
+
+  .mood-option {
+    min-width: 54px;
+    padding: 8px 3px;
+  }
+
+  .mood-option img {
+    width: 29px;
+    height: 29px;
+  }
+
+  .mood-option span {
+    font-size: 10px;
+  }
+
+  .calendar-card,
+  .mood-picker,
+  .filters-card {
+    padding: 16px;
+  }
+
+  .calendar-grid {
+    gap: 5px;
+  }
+
+  .date-cell,
+  .empty-date-cell {
+    min-height: 44px;
+  }
+
+  .date-cell img {
+    width: 27px;
+    height: 27px;
+  }
+
+  .weekday-cell {
+    font-size: 11px;
+  }
+
+  .filters-card {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+
+  .calendar-topline {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .month-heading h2 {
+    font-size: 25px;
+  }
+}
+.mood-options,
+.weekdays-list,
+.dates-list {
+  list-style-type: none;
+  padding: 0;
+  margin: 0;
+}
+
+.mood-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.mood-options li {
+  list-style-type: none;
+}
+
+.calendar-grid {
+  display: block;
+}
+
+.weekdays-list,
+.dates-list {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.weekdays-list {
+  margin-bottom: 8px;
+}
+
+.weekday-cell {
+  text-align: center;
+}
+
+.weekday-cell p {
+  margin: 0;
+}
+
+.dates-list li {
+  min-width: 0;
+}
+
+.dates-list button {
+  width: 100%;
+}
+
+.dates-list .empty-date-cell {
+  min-height: 1px;
+}
+
+.date-number {
+  margin: 0;
+}
+
+.filters-card select {
+  width: 100%;
+}
