@@ -39,9 +39,6 @@ class Login extends Component {
     try {
       const response = await fetch('https://apis.ccbp.in/login', {
         method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
         body: JSON.stringify({
           username,
           password,
