@@ -12,27 +12,13 @@ import {
 } from 'recharts'
 import './index.css'
 
-const STORAGE_KEY = 'daily_mood_tracker_months'
-
 class Reports extends Component {
-  getMonths = initialMonthsList => {
-    try {
-      const saved = localStorage.getItem(STORAGE_KEY)
-
-      return saved ? JSON.parse(saved) : initialMonthsList
-    } catch (error) {
-      return initialMonthsList
-    }
-  }
-
   render() {
-    const {emojisList, initialMonthsList} = this.props
-
-    const months = this.getMonths(initialMonthsList)
+    const {emojisList, monthsList} = this.props
 
     const totals = emojisList.map(emoji => ({
       ...emoji,
-      count: months.reduce(
+      count: monthsList.reduce(
         (sum, month) =>
           sum +
           month.dates.filter(date => date.emojiName === emoji.emojiName).length,
@@ -40,7 +26,7 @@ class Reports extends Component {
       ),
     }))
 
-    const chartData = months.map(month => {
+    const chartData = monthsList.map(month => {
       const item = {
         month: month.monthName.slice(0, 3),
       }

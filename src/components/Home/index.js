@@ -3,30 +3,12 @@ import {Link} from 'react-router-dom'
 import Cookies from 'js-cookie'
 import './index.css'
 
-const STORAGE_KEY = 'daily_mood_tracker_months'
-
-const readStoredMonths = initialMonthsList => {
-  try {
-    const saved = localStorage.getItem(STORAGE_KEY)
-    return saved ? JSON.parse(saved) : initialMonthsList
-  } catch (error) {
-    return initialMonthsList
-  }
-}
-
 class Home extends Component {
-  constructor(props) {
-    super(props)
-
-    const {initialMonthsList} = props
-
-    this.state = {
-      activeMonthIndex: 0,
-      activeEmojiName: 'Very Happy',
-      selectedEmojiNames: ['Very Happy'],
-      selectedDays: ['Sun'],
-      monthsList: readStoredMonths(initialMonthsList),
-    }
+  state = {
+    activeMonthIndex: 0,
+    activeEmojiName: 'Very Happy',
+    selectedEmojiNames: ['Very Happy'],
+    selectedDays: ['Sun'],
   }
 
   onClickPreviousMonth = () => {
@@ -50,92 +32,63 @@ class Home extends Component {
     })
   }
 
-  onChangeEmojiFilter = ({target: {value}}) => {
+  onChangeEmojiFilter = event => {
+    const {value} = event.target
+
     this.setState({
       selectedEmojiNames: value === '' ? [] : [value],
     })
   }
 
-  onChangeDayFilter = ({target: {value}}) => {
+  onChangeDayFilter = event => {
+    const {value} = event.target
+
     this.setState({
       selectedDays: value === '' ? [] : [value],
     })
   }
 
   onClickDate = dateItem => {
-    const {activeEmojiName, activeMonthIndex, monthsList} = this.state
-    const {emojisList} = this.props
+    const {activeEmojiName, activeMonthIndex} = this.state
+    const {onToggleDateEmoji} = this.props
 
-    const activeEmoji = emojisList.find(
-      emoji => emoji.emojiName === activeEmojiName,
-    )
-
-    const updatedMonths = monthsList.map((month, index) => {
-      if (index !== activeMonthIndex) {
-        return month
-      }
-
-      const updatedDates = month.dates.map(date => {
-        if (date.id !== dateItem.id) {
-          return date
-        }
-
-        if (date.emojiName === activeEmojiName) {
-          return {
-            ...date,
-            emojiName: '',
-            emojiUrl: '',
-          }
-        }
-
-        return {
-          ...date,
-          emojiName: activeEmojiName,
-          emojiUrl: activeEmoji ? activeEmoji.emojiUrl : '',
-        }
-      })
-
-      return {
-        ...month,
-        dates: updatedDates,
-      }
-    })
-
-    this.setState({monthsList: updatedMonths})
-
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(updatedMonths))
+    onToggleDateEmoji(activeMonthIndex, dateItem.id, activeEmojiName)
   }
 
   getDateDay = (date, monthNumber) => {
     const {daysList} = this.props
-    const year = new Date().getFullYear()
-    const dayIndex = new Date(year, monthNumber - 1, Number(date)).getDay()
+    const currentYear = new Date().getFullYear()
+
+    const dayIndex = new Date(
+      currentYear,
+      monthNumber - 1,
+      Number(date),
+    ).getDay()
 
     return daysList[dayIndex].day
   }
 
   render() {
-    const {daysList, emojisList} = this.props
+    const {daysList, emojisList, monthsList} = this.props
 
     const {
       activeMonthIndex,
       activeEmojiName,
       selectedEmojiNames,
       selectedDays,
-      monthsList,
     } = this.state
 
     const activeMonth = monthsList[activeMonthIndex]
-    const monthNumber = activeMonth.month
+    const {month: monthNumber} = activeMonth
     const currentYear = new Date().getFullYear()
 
     const firstDayIndex = new Date(currentYear, monthNumber - 1, 1).getDay()
 
     const emptyDateCells = Array.from({length: firstDayIndex}, (_, index) => ({
-      id: `empty-${currentYear}-${monthNumber}-${index}`,
+      id: `empty-${monthNumber}-${index}`,
     }))
 
-    const visibleDates = activeMonth.dates.filter(date => {
+    const count = activeMonth.dates.filter(date => {
       const day = this.getDateDay(date.date, monthNumber)
 
       const emojiMatches =
@@ -145,9 +98,7 @@ class Home extends Component {
       const dayMatches = selectedDays.length === 0 || selectedDays.includes(day)
 
       return date.emojiName !== '' && emojiMatches && dayMatches
-    })
-
-    const count = visibleDates.length
+    }).length
 
     return (
       <main className="tracker-page">

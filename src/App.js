@@ -2349,6 +2349,15 @@ const emojisList = [
   },
 ]
 
+const getStoredMonths = () => {
+  try {
+    const savedMonths = localStorage.getItem('daily_mood_tracker_months')
+    return savedMonths ? JSON.parse(savedMonths) : initialMonthsList
+  } catch (error) {
+    return initialMonthsList
+  }
+}
+
 const ProtectedRoute = ({component: RouteComponent, render, ...rest}) => {
   const token = Cookies.get('jwt_token')
 
@@ -2366,7 +2375,7 @@ const ProtectedRoute = ({component: RouteComponent, render, ...rest}) => {
 
 class App extends Component {
   state = {
-    monthsList: initialMonthsList,
+    monthsList: getStoredMonths(),
   }
 
   onToggleDateEmoji = (monthIndex, dateId, activeEmojiName) => {
@@ -2374,8 +2383,8 @@ class App extends Component {
       emoji => emoji.emojiName === activeEmojiName,
     )
 
-    this.setState(prevState => ({
-      monthsList: prevState.monthsList.map((month, index) => {
+    this.setState(prevState => {
+      const updatedMonths = prevState.monthsList.map((month, index) => {
         if (index !== monthIndex) {
           return month
         }
@@ -2388,7 +2397,11 @@ class App extends Component {
             }
 
             if (date.emojiName === activeEmojiName) {
-              return {...date, emojiName: '', emojiUrl: ''}
+              return {
+                ...date,
+                emojiName: '',
+                emojiUrl: '',
+              }
             }
 
             return {
@@ -2398,8 +2411,17 @@ class App extends Component {
             }
           }),
         }
-      }),
-    }))
+      })
+
+      localStorage.setItem(
+        'daily_mood_tracker_months',
+        JSON.stringify(updatedMonths),
+      )
+
+      return {
+        monthsList: updatedMonths,
+      }
+    })
   }
 
   render() {
@@ -2408,6 +2430,7 @@ class App extends Component {
     return (
       <Switch>
         <Route exact path="/login" component={Login} />
+
         <ProtectedRoute
           exact
           path="/"
@@ -2421,6 +2444,7 @@ class App extends Component {
             />
           )}
         />
+
         <ProtectedRoute
           exact
           path="/reports"
@@ -2432,7 +2456,9 @@ class App extends Component {
             />
           )}
         />
+
         <Route path="/not-found" component={NotFound} />
+
         <Redirect to="/not-found" />
       </Switch>
     )

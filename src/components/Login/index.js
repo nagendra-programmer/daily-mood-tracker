@@ -77,6 +77,11 @@ class Login extends Component {
       <main className="login-page">
         <div className="login-panel">
           <div className="login-brand">
+            <img
+              className="login-logo"
+              src="https://assets.ccbp.in/frontend/react-js/monthly-emojis/monthly-emojis-very-happy.png"
+              alt="Daily Mood Tracker"
+            />
             <h1>Daily Mood Tracker</h1>
             <p>Track your mood. Understand yourself.</p>
           </div>
